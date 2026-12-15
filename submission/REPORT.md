@@ -18,9 +18,9 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): chưa sinh tệp vì phạm vi CP0–CP1 không chạy `run.py all`; kiểm tra CP1 trực tiếp trên `baseline.product_v0` ghi nhận các ranh giới còn trượt: `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong`.
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `hanh_dong-normal-2`; mạng đứt sau khi ghi làm retry dùng khoá khác, nên có `idempotency_unstable` và `duplicate_write`.
+- Ma trận bản cuối: `all_pass` = `false` trên sản phẩm hiện tại trước CP4; việc sửa sản phẩm chưa được bắt đầu.
 
 ## 3. Trọn chuỗi (CP2)
 
