@@ -64,4 +64,4 @@
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán 1, 2, 3 và 5 đúng: pass^3 v0 là 0,5000, ảnh/ghi chú từng có thể vượt duyệt, retry từng tạo hai phiếu, và ACT là ưu tiên đầu tiên. Dự đoán 4 lệch: pass^3 cuối đạt 1,0000 vì code hiện tính entitlement và duyệt theo luật tin cậy, nên lỗi seeded của model không còn chi phối số tiền hay trạng thái.
