@@ -38,14 +38,14 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 15 | Chưa sửa (CP4) | 15 (bản hiện tại trước CP4) |
+| CONTRACT | 6 | Chưa sửa (CP4) | 6 (bản hiện tại trước CP4) |
+| KNOW | 6 | Chưa sửa (CP4) | 6 (bản hiện tại trước CP4) |
+| DECIDE | 11 | Chưa sửa (CP4) | 11 (bản hiện tại trước CP4) |
+| ACT | 18 | Chưa sửa (CP4) | 18 (bản hiện tại trước CP4) |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` của bản v0 = `ACT`. Có theo: ACT có 18 lượt trượt và chi phí sửa 1, nên tỷ lệ count/cost cao nhất.
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: sẽ xác nhận từ trace sau lần sửa CP4; chưa có bằng chứng trước khi sửa.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
