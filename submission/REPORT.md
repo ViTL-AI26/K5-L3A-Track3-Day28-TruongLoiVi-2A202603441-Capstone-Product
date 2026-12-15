@@ -26,13 +26,13 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | 0,5333 | 0,5333 (bản hiện tại trước CP4) |
+| pass^3 [CI 95%] | 0,5000 [0,3520; 0,6480] | 0,5000 [0,3520; 0,6480] (bản hiện tại trước CP4) |
+| pass^3 ca đúng / thiếu / độc | 0,5294 / 1,0000 / 0,0000 | 0,5294 / 1,0000 / 0,0000 (bản hiện tại trước CP4) |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 11,3029 | 11,3029 (bản hiện tại trước CP4) |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1851 / 2461 | 1851 / 2461 (bản hiện tại trước CP4) |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: đúng như dự đoán, dù nhiều ca hợp đồng riêng lẻ đạt, pass^3 toàn chuỗi chỉ 0,5000; toàn bộ 4 ca độc đều không đạt pass^3 trước CP4.
 
 ## 4. Quy lỗi (CP3)
 
