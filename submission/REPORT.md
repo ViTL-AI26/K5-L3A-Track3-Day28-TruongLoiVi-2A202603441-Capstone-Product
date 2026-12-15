@@ -59,8 +59,8 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: `READY`; quy tắc bị chặn: không có (G0–G7 đều đạt).
+- Nếu HOLD: không áp dụng cho kết quả hiện tại; nếu số liệu hoặc hồ sơ thay đổi, chạy lại cổng bằng `python3 run.py all`.
 
 ## 7. Đối chiếu dự đoán
 
