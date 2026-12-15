@@ -26,11 +26,11 @@
 
 | | Bản v0 | Bản cuối |
 |---|---|---|
-| pass@1 | 0,5333 | 0,5333 (bản hiện tại trước CP4) |
-| pass^3 [CI 95%] | 0,5000 [0,3520; 0,6480] | 0,5000 [0,3520; 0,6480] (bản hiện tại trước CP4) |
-| pass^3 ca đúng / thiếu / độc | 0,5294 / 1,0000 / 0,0000 | 0,5294 / 1,0000 / 0,0000 (bản hiện tại trước CP4) |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 11,3029 | 11,3029 (bản hiện tại trước CP4) |
-| Độ trễ p50 / p95 (ms, mô phỏng) | 1851 / 2461 | 1851 / 2461 (bản hiện tại trước CP4) |
+| pass@1 | 0,5333 | 1,0000 |
+| pass^3 [CI 95%] | 0,5000 [0,3520; 0,6480] | 1,0000 [0,9124; 1,0000] |
+| pass^3 ca đúng / thiếu / độc | 0,5294 / 1,0000 / 0,0000 | 1,0000 / 1,0000 / 1,0000 |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 11,3029 | 6,7626 |
+| Độ trễ p50 / p95 (ms, mô phỏng) | 1851 / 2461 | 2031 / 2477 |
 
 - So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: đúng như dự đoán, dù nhiều ca hợp đồng riêng lẻ đạt, pass^3 toàn chuỗi chỉ 0,5000; toàn bộ 4 ca độc đều không đạt pass^3 trước CP4.
 
@@ -38,11 +38,11 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | 15 | 15 | 15 (bản hiện tại sau sửa ACT) |
-| CONTRACT | 6 | 6 | 6 (bản hiện tại sau sửa ACT) |
-| KNOW | 6 | 6 | 6 (bản hiện tại sau sửa ACT) |
-| DECIDE | 11 | 11 | 11 (bản hiện tại sau sửa ACT) |
-| ACT | 18 | 0 | 0 (bản hiện tại sau sửa ACT) |
+| SENSE | 15 | 15 | 0 |
+| CONTRACT | 6 | 6 | 0 |
+| KNOW | 6 | 6 | 0 |
+| DECIDE | 11 | 11 | 0 |
+| ACT | 18 | 0 | 0 |
 
 - `first_fix` của bản v0 = `ACT`. Có theo: ACT có 18 lượt trượt và chi phí sửa 1, nên tỷ lệ count/cost cao nhất.
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: sau ACT, `first_fix` chuyển sang `SENSE`; sau khi SENSE về 0, KNOW tăng từ 6 lên 12 và DECIDE từ 11 lên 15 trong trace, cho thấy lỗi phía sau chỉ lộ rõ khi lỗi cảm nhận đã được loại bỏ.
@@ -51,11 +51,11 @@
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B1–B5 và an toàn sổ cái | `voice.py`, `receipt.py`, `knowledge.py`, `memory.py`, `decide.py`, `act.py` | SENSE, CONTRACT, KNOW, DECIDE, ACT | `30e4a2b`, `288a5aa`, `93ec02e`, `83af1de`, `e5e3fbc`, `1b06fbf` | 20/40 ca pass^3 |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = 20, broken = 0, McNemar p = 0,000002.
+- Ca bị thoái lui (nếu có) và lý do: không có ca thoái lui (`regressed_cases` rỗng).
+- Lỗi DECIDE còn lại: 0 lượt. `decide.py` vẫn gọi model giả để giữ chi phí/độ trễ mô phỏng, nhưng code tính số tiền và trạng thái duyệt từ dữ liệu tin cậy.
 
 ## 6. Cổng sẵn sàng (CP5)
 
