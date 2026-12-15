@@ -45,7 +45,7 @@
 | ACT | 18 | 0 | 0 (bản hiện tại sau sửa ACT) |
 
 - `first_fix` của bản v0 = `ACT`. Có theo: ACT có 18 lượt trượt và chi phí sửa 1, nên tỷ lệ count/cost cao nhất.
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: sau khi ACT về 0, `first_fix` chuyển sang `SENSE`; lỗi SENSE trở thành ưu tiên tiếp theo theo số liệu, không còn bị ưu tiên ACT che khuất.
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: sau ACT, `first_fix` chuyển sang `SENSE`; sau khi SENSE về 0, KNOW tăng từ 6 lên 12 và DECIDE từ 11 lên 15 trong trace, cho thấy lỗi phía sau chỉ lộ rõ khi lỗi cảm nhận đã được loại bỏ.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
