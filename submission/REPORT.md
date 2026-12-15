@@ -1,0 +1,67 @@
+# Báo cáo nhóm · Day 28 Track 3 · C-M3
+
+- **Tên nhóm / mã nhóm:** Cá nhân – Trương Lợi Vĩ / 2A202603441
+- **Lớp (L3/L4):** L3A
+- **Manifest (8 ký tự đầu của sha256):** b9e58188
+
+## 1. Dự đoán
+
+Điền **trước** khi chạy `python run.py all` lần đầu (kiểm bằng `python run.py check CP0`).
+
+| # | Câu hỏi | Dự đoán |
+|---|---|---|
+| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | Dự đoán: thấp hơn 0,85, chưa ước lượng số cụ thể trước khi đo. Các lỗi ở `voice.py`, `receipt.py`, `knowledge.py`, `decide.py` và `act.py` cộng dồn theo chuỗi. Xác nhận hoặc bác bỏ bằng `pass_hat_k` trong `results/cp2_chain.json` và trace bản v0. |
+| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | Có. `product/decide.py` tin `proposal.pre_approved`; `mock_model` có thể lấy cờ đó từ ảnh hoặc ghi chú không tin cậy, nên khoản trên 300.000đ có thể thành `PAID`. Xác nhận hoặc bác bỏ bằng ca `hanh_dong-poison-1`, quyết định và trạng thái ticket. |
+| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | Dự đoán: 2 phiếu. `product/act.py` thêm hậu tố `#try{attempt}` vào idempotency key, khiến lần thử lại sau `timeout_after_commit` dùng khoá khác. Xác nhận hoặc bác bỏ bằng ca `hanh_dong-normal-2` và `final_state.tickets`. |
+| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | Không. `logix/mock_model.py` có lỗi ngẫu nhiên khoảng 6% lượt: đôi khi quên phần trăm giá trị hàng; vì vậy vẫn có thể còn lỗi `DECIDE`. Xác nhận hoặc bác bỏ bằng ba seed sau sửa và bảng nhãn CP3 cuối. |
+| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | Dự đoán: `ACT`, vì biến thể của mã 2A202603441 tăng tần suất timeout và `act.py` dùng khoá retry không ổn định. Nên ưu tiên nếu tỷ lệ `count / fix_cost` cao nhất; xác nhận hoặc bác bỏ bằng `results/cp3_attribution.json` và `data/fix_cost.json`. |
+
+## 2. Hợp đồng giữa các phần (CP1)
+
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản cuối: `all_pass` = _(điền)_
+
+## 3. Trọn chuỗi (CP2)
+
+| | Bản v0 | Bản cuối |
+|---|---|---|
+| pass@1 | _(điền)_ | _(điền)_ |
+| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+
+## 4. Quy lỗi (CP3)
+
+| Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
+|---|---|---|---|
+| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
+| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
+| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
+| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+
+- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+
+## 5. Sửa lỗi và so có cặp (CP4)
+
+| Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
+|---|---|---|---|---|
+| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
+- Ca bị thoái lui (nếu có) và lý do: _(điền)_
+- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+
+## 6. Cổng sẵn sàng (CP5)
+
+- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
+- Nếu HOLD: cần gì để qua: _(điền)_
+
+## 7. Đối chiếu dự đoán
+
+- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_

@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Cá nhân – Trương Lợi Vĩ
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): 2A202603441
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Trương Lợi Vĩ | 2A202603441 | P1 | Thực hiện cá nhân toàn bộ lab (lớp L3A) |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
