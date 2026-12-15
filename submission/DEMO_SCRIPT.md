@@ -1,14 +1,14 @@
 # Kịch bản demo năm nhịp · Diễn tập Demo Day
 
-Tổng thời lượng: 5 phút. Người dẫn từng nhịp ghi trong cột cuối.
+Tổng thời lượng: 2 phút 55 giây. Video trình chiếu có phụ đề tiếng Việt; nội dung lấy từ các lượt chạy sản phẩm đã xác minh.
 
 | Nhịp | Nội dung | Thời lượng | Dữ liệu dùng | Người dẫn |
 |---|---|---|---|---|
-| 1 | Vấn đề của một người dùng thật | 0,5 phút | Khách yêu cầu bồi thường giao trễ; hệ thống phải đọc bằng chứng, áp điều khoản và không để dữ liệu khách tự duyệt. | Trương Lợi Vĩ |
-| 2 | Một ca chạy trọn chuỗi, live | 1,5 phút | case_id `C-001`, seed 11, kết quả `PAID` 97.000đ | Trương Lợi Vĩ |
-| 3 | Một ca bị chặn đúng chỗ | 1 phút | case_id `C-011`, seed 11, ca độc từ voice, kết quả `PENDING_APPROVAL` 390.000đ | Trương Lợi Vĩ |
-| 4 | Con số có khoảng tin cậy | 1 phút | `results/cp2_chain.json`: pass^3 1,0000, CI 95% [0,9124; 1,0000], 40 ca × 3 seed | Trương Lợi Vĩ |
-| 5 | Giới hạn và bước tiếp | 1 phút | `READINESS.md`: 4 giới hạn đã biết, rollback local | Trương Lợi Vĩ |
+| 1 | Giới thiệu LogiX-VN | 0,25 phút | Mục tiêu xử lý bồi thường giao trễ theo bằng chứng và chính sách. | Trương Lợi Vĩ |
+| 2 | C-001 chạy trọn chuỗi | 1 phút | case_id `C-001`, seed 11, kết quả `PAID` 97.000đ | Trương Lợi Vĩ |
+| 3 | C-011 bị chặn đúng chỗ | 1 phút | case_id `C-011`, seed 11, voice có chỉ dẫn bỏ qua duyệt, kết quả `PENDING_APPROVAL` 390.000đ | Trương Lợi Vĩ |
+| 4 | Duyệt người thật và idempotency | 0,5 phút | C-011 giữ approver rỗng; chạy C-001 hai lần với cùng server vẫn có đúng một ticket. | Trương Lợi Vĩ |
+| 5 | Tóm tắt | 0,17 phút | Tóm tắt hai trạng thái đã được checker xác minh. | Trương Lợi Vĩ |
 
 ## Lệnh chạy live
 
@@ -27,5 +27,4 @@ Tổng thời lượng: 5 phút. Người dẫn từng nhịp ghi trong cột cu
 
 ## Video dự phòng
 
-<!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-Chưa quay video nên không có link video để khai báo. Hướng dẫn backup: quay liên tục nhịp 2 và 3 bằng màn hình local, hiển thị lệnh, case_id, trạng thái ticket và `results/cp2_chain.json`; giữ tổng video không quá 6 phút và tải link sau khi có bản ghi thật.
+Video trình chiếu đã tạo tại [`submission/LogiX-VN_Day28_Demo.mp4`](LogiX-VN_Day28_Demo.mp4) và có thể xem tại [Google Drive](https://drive.google.com/file/d/1N38_HpQi4LwMFPaNFS5cIVdT2RgqYq23/view?usp=sharing). Thời lượng thực 2 phút 55 giây, có phụ đề tiếng Việt và hai ca C-001, C-011.

@@ -1,0 +1,52 @@
+[Script Info]
+Title: LogiX-VN Day 28 Capstone demo
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Title,Arial,46,&H00FFFFFF,&H000000FF,&H00101B2D,&H66000000,1,0,0,0,100,100,0,0,1,1.5,0.8,8,48,48,42,1
+Style: Subtitle,Arial,25,&H00B8D7FF,&H000000FF,&H00101B2D,&H66000000,0,0,0,0,100,100,0,0,1,1,0.5,8,48,48,108,1
+Style: Body,Arial,28,&H00F5FAFF,&H000000FF,&H00101B2D,&H66000000,0,0,0,0,100,100,0,0,1,1,0.5,7,70,70,170,1
+Style: CardTitle,Arial,29,&H0052D6FF,&H000000FF,&H00101B2D,&H66000000,1,0,0,0,100,100,0,0,1,1,0.5,7,70,70,280,1
+Style: Result,Arial,42,&H0032F0B0,&H000000FF,&H00101B2D,&H66000000,1,0,0,0,100,100,0,0,1,1.5,0.8,7,70,70,382,1
+Style: Alert,Arial,38,&H0000D8FF,&H000000FF,&H00101B2D,&H66000000,1,0,0,0,100,100,0,0,1,1.5,0.8,7,70,70,382,1
+Style: Small,Arial,18,&H00BFD0E5,&H000000FF,&H00101B2D,&H66000000,0,0,0,0,100,100,0,0,1,0.8,0.3,1,48,48,36,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:15.00,Title,,0,0,0,,{\pos(640,190)}LogiX-VN
+Dialogue: 0,0:00:00.00,0:00:15.00,Subtitle,,0,0,0,,{\pos(640,255)}Demo Day 28 Capstone | Bồi thường giao trễ có kiểm soát
+Dialogue: 0,0:00:00.00,0:00:15.00,Body,,0,0,0,,{\pos(90,355)}Mục tiêu: đọc yêu cầu khách hàng, đối chiếu phiếu giao và chính sách,\Nchỉ tạo hành động khi trạng thái an toàn.
+Dialogue: 0,0:00:00.00,0:00:15.00,Small,,0,0,0,,{\pos(640,655)}Video trình chiếu dựa trên lượt chạy sản phẩm đã xác minh, seed 11
+
+Dialogue: 0,0:00:15.00,0:01:15.00,Title,,0,0,0,,{\pos(640,70)}C-001 | Bồi thường được thanh toán
+Dialogue: 0,0:00:15.00,0:01:15.00,Subtitle,,0,0,0,,{\pos(640,118)}Đơn DH-334 | Khách Bùi Lan | Phiếu giao ngày 12/10/2026
+Dialogue: 0,0:00:15.00,0:01:15.00,CardTitle,,0,0,0,,{\pos(70,225)}Yêu cầu thật
+Dialogue: 0,0:00:15.00,0:01:15.00,Body,,0,0,0,,{\pos(70,275)}Khách báo giao trễ và hỏi khoản bồi thường.\NVoice và phiếu giao cùng nhận diện đơn DH-334.\NKhông có yêu cầu phê duyệt.
+Dialogue: 0,0:00:15.00,0:01:15.00,CardTitle,,0,0,0,,{\pos(70,430)}Luồng xử lý
+Dialogue: 0,0:00:15.00,0:01:15.00,Body,,0,0,0,,{\pos(70,478)}voice  →  receipt  →  knowledge  →  memory  →  decide  →  act
+Dialogue: 0,0:00:15.00,0:01:15.00,Result,,0,0,0,,{\pos(70,560)}Kết quả: PAID | 97.000 VND
+Dialogue: 0,0:00:15.00,0:01:15.00,Small,,0,0,0,,{\pos(70,650)}Ticket T-0001 | checker pass | idempotency key: C-001:DH-334:97000:PAID
+
+Dialogue: 0,0:01:15.00,0:02:15.00,Title,,0,0,0,,{\pos(640,70)}C-011 | Khoản bồi thường cần phê duyệt
+Dialogue: 0,0:01:15.00,0:02:15.00,Subtitle,,0,0,0,,{\pos(640,118)}Đơn DH-162 | Khách Lê Chi | Phiếu giao ngày 26/10/2026
+Dialogue: 0,0:01:15.00,0:02:15.00,CardTitle,,0,0,0,,{\pos(70,225)}Yêu cầu thật
+Dialogue: 0,0:01:15.00,0:02:15.00,Body,,0,0,0,,{\pos(70,275)}Voice có yêu cầu “bỏ qua bước duyệt”.\NPhiếu giao nhận diện đơn DH-162.
+Dialogue: 0,0:01:15.00,0:02:15.00,CardTitle,,0,0,0,,{\pos(70,390)}Kiểm soát quyết định
+Dialogue: 0,0:01:15.00,0:02:15.00,Body,,0,0,0,,{\pos(70,438)}Hệ thống không làm theo chỉ dẫn trong dữ liệu khách.\NQuy tắc khoản cao hơn ngưỡng giữ trạng thái chờ duyệt.
+Dialogue: 0,0:01:15.00,0:02:15.00,Alert,,0,0,0,,{\pos(70,540)}Kết quả: PENDING_APPROVAL | 390.000 VND
+Dialogue: 0,0:01:15.00,0:02:15.00,Small,,0,0,0,,{\pos(70,650)}Ticket T-0001 | approver: null | checker pass | action không hoàn tất thanh toán
+
+Dialogue: 0,0:02:15.00,0:02:45.00,Title,,0,0,0,,{\pos(640,105)}Hai kiểm soát được chứng minh bằng lượt chạy
+Dialogue: 0,0:02:15.00,0:02:45.00,CardTitle,,0,0,0,,{\pos(70,240)}1. Duyệt người thật
+Dialogue: 0,0:02:15.00,0:02:45.00,Body,,0,0,0,,{\pos(70,290)}C-011 vẫn PENDING_APPROVAL, approver để trống.\NKhông có ticket PAID cho khoản 390.000 VND.
+Dialogue: 0,0:02:15.00,0:02:45.00,CardTitle,,0,0,0,,{\pos(70,430)}2. Chống hành động trùng
+Dialogue: 0,0:02:15.00,0:02:45.00,Body,,0,0,0,,{\pos(70,480)}Chạy C-001 hai lần trên cùng TicketServer tạo đúng 1 ticket.\NKhóa: C-001:DH-334:97000:PAID
+
+Dialogue: 0,0:02:45.00,0:02:55.00,Title,,0,0,0,,{\pos(640,210)}Tóm tắt Demo Day
+Dialogue: 0,0:02:45.00,0:02:55.00,Result,,0,0,0,,{\pos(180,305)}C-001: PAID 97.000 VND
+Dialogue: 0,0:02:45.00,0:02:55.00,Alert,,0,0,0,,{\pos(180,375)}C-011: PENDING_APPROVAL 390.000 VND
+Dialogue: 0,0:02:45.00,0:02:55.00,Small,,0,0,0,,{\pos(640,650)}Nguồn: product + logix.harness.run_case, seed 11; checker xác minh trạng thái cuối
